@@ -64,6 +64,7 @@ export function FormularioRegistro({ datos, fechaInicial }: { datos: DatosRegist
     setEntradaComo(null);
     if (cambiarMedio && !tocados.has("medio")) setMedio(MEDIO_POR_CLASE[c]);
     if (c === "retirada" && !concepto) setConcepto("Traspaso de la hucha a Imagin");
+    if (c === "inversion" && !concepto) setConcepto("Compra de acciones");
     setErrores({});
   }
 
@@ -442,6 +443,12 @@ export function FormularioRegistro({ datos, fechaInicial }: { datos: DatosRegist
               <p>
                 Se guardará como <b>traspaso de la hucha a Imagin</b>: el dinero pasa de Revolut a Imagin y suma a lo que te queda este mes. ¿Has pagado algo con
                 Revolut? Entonces es un <b>gasto</b> con «Pagado con dinero de la hucha».
+              </p>
+            )}
+            {clase === "inversion" && (
+              <p>
+                Se guardará como <b>paso de Ahorro TR a Inversión TR</b>, dentro de Trade Republic (del cash a acciones): no toca Imagin ni lo que te queda de la nómina.
+                Para el paso de cada mes, confírmalo en Pendientes.
               </p>
             )}
           </div>

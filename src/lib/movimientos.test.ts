@@ -10,7 +10,7 @@ import {
   type Hechos,
   type Recurrente,
 } from "./movimientos";
-import { resumenMes } from "./reglas";
+import { flujoCuenta, resumenMes } from "./reglas";
 
 const GRUPOS = [1, 5, 10];
 const base: EntradaFormulario = { clase: "gasto", fechaCompra: "2026-10-01", fechaCargo: "2026-10-01", concepto: "Gasolina", importe: "50", grupoId: "1", medio: "imagin" };
@@ -48,6 +48,14 @@ describe("registrar: lo que eliges se traduce al modelo", () => {
     expect(r).toMatchObject({ tipo: "interno", cuentaOrigen: "hucha_revolut", cuentaDestino: "imagin" });
     expect(claseDe(r)).toBe("retirada");
     expect(sentido(r)).toBe(1);
+  });
+  it("Ahorro TR → Inversión TR: dentro de Trade Republic, cuantas veces haga falta, sin tocar Imagin ni el disponible", () => {
+    const r = ok({ clase: "inversion", concepto: "Compra de acciones", importe: "167,52", medio: "trade_republic", grupoId: "" });
+    expect(r).toMatchObject({ tipo: "interno", importeCent: 16752, cuentaOrigen: "ahorro_tr", cuentaDestino: "inversion_tr", grupoId: null });
+    expect(flujoCuenta("ahorro_tr", r)).toBe(-16752);
+    expect(flujoCuenta("inversion_tr", r)).toBe(16752);
+    expect(flujoCuenta("imagin", r)).toBe(0);
+    expect(resumenMes([r], "2026-10").disponible).toBe(0);
   });
   it("cubrir con la hucha solo vale en gastos que no se pagan con Revolut", () => {
     expect(ok({ cubrirConHucha: "on" }).cubrirConHucha).toBe(true);

@@ -3,7 +3,10 @@
  * con un mapeo que puedes cambiar, y proponer cómo registrar cada línea.
  */
 import { esFechaISO, importeACampo, leerImporte, sumarDias } from "@/lib/formato";
-import { clasificarEntrada, type ClaseForm, type EntradaFormulario } from "@/lib/movimientos";
+import { clasificarEntrada, type ClaseForm as ClaseFormTodas, type EntradaFormulario } from "@/lib/movimientos";
+
+/** Lo que puede ser una línea del banco (los pasos dentro de Trade Republic no salen en Imagin). */
+type ClaseForm = Exclude<ClaseFormTodas, "inversion">;
 import { normalizar, sugerir, type Regla } from "@/lib/reglas";
 import { buscarDuplicado, buscarPartes, type Comparable, type Duplicado } from "./duplicados";
 import type { Celda } from "./hoja";
