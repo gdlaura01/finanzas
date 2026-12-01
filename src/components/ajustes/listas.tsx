@@ -30,7 +30,7 @@ export type Recurrente = {
   auto: boolean;
   activo: boolean;
 };
-export type Atajo = { id: number; textoBoton: string; concepto: string; clase: keyof typeof CLASES_FORM; entradaComo: "ingreso" | "devolucion" | null; grupoId: number | null; etiqueta: string | null; medio: Medio; importeCent: number | null; usos: number };
+export type Atajo = { id: number; textoBoton: string; concepto: string; clase: Exclude<keyof typeof CLASES_FORM, "inversion">; entradaComo: "ingreso" | "devolucion" | null; grupoId: number | null; etiqueta: string | null; medio: Medio; importeCent: number | null; usos: number };
 export type Regla = { id: number; patron: string; grupoId: number; etiqueta: string | null; prioridad: number };
 
 const deLaApp = (r: Recurrente) => !!r.vinculo || r.clase === "interes" || r.clase === "valoracion" || r.clase === "interno";
@@ -202,7 +202,7 @@ function CamposAtajo({ a, grupos, errores }: { a?: Atajo; grupos: Grupo[]; error
       </Campo>
       <Campo id={`${p}-clase`} etiqueta="Tipo" error={errores.clase}>
         <Select id={`${p}-clase`} name="clase" value={clase} onChange={(e) => setClase(e.target.value)}>
-          {Object.entries(CLASES_FORM).map(([k, v]) => (
+          {Object.entries(CLASES_FORM).filter(([k]) => k !== "inversion").map(([k, v]) => (
             <option key={k} value={k}>
               {v}
             </option>

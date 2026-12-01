@@ -94,7 +94,8 @@ export function validarAtajo(f: Record<string, string | undefined>, grupos: numb
   const textoBoton = texto(f.textoBoton, 24), concepto = texto(f.concepto, 80);
   if (!textoBoton) e.textoBoton = "Escribe el texto del botón.";
   if (!concepto) e.concepto = "Escribe el concepto que rellena.";
-  const clase = f.clase as ClaseForm;
+  // Los atajos no incluyen el paso a Inversión TR
+  const clase = f.clase as Exclude<ClaseForm, "inversion">;
   if (!["gasto", "entrada", "ahorro", "hucha", "retirada"].includes(clase)) e.clase = "Elige el tipo.";
   const imp = importeOpcional(f.importe);
   if (!imp.ok) e.importe = "Importe no válido: déjalo vacío si varía.";

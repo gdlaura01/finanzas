@@ -15,6 +15,7 @@ export const CLASES_FORM = {
   ahorro: "Ahorro",
   hucha: "A la hucha",
   retirada: "Hucha → Imagin",
+  inversion: "Ahorro TR → Inversión TR",
 } as const;
 export type ClaseForm = keyof typeof CLASES_FORM;
 
@@ -51,6 +52,7 @@ export const MEDIO_POR_CLASE: Record<ClaseForm, Medio> = {
   ahorro: "trade_republic",
   hucha: "revolut",
   retirada: "revolut",
+  inversion: "trade_republic",
 };
 
 type MovClase = { tipo: Tipo; importeCent: number; cuentaOrigen?: Cuenta | null; cuentaDestino?: Cuenta | null };
@@ -183,6 +185,10 @@ export function validarMovimiento(e: EntradaFormulario, gruposValidos: number[])
       break;
     case "retirada":
       datos = { ...base, tipo: "interno", importeCent: importe, cuentaOrigen: "hucha_revolut", cuentaDestino: "imagin" };
+      break;
+    case "inversion":
+      // Dentro de Trade Republic: del cash (Ahorro TR) a acciones (Inversión TR); no toca Imagin
+      datos = { ...base, tipo: "interno", importeCent: importe, cuentaOrigen: "ahorro_tr", cuentaDestino: "inversion_tr" };
       break;
     case "interno":
       datos = {
